@@ -1,40 +1,41 @@
-import React, { useState } from 'react';
-import ProjectCard from './components/ProjectCard';
-import FilterPills from './components/FilterPills';
-import ViewToggle from './components/ViewToggle';
+import React, { useState } from "react";
+import ProjectCard from "./components/ProjectCard";
+import FilterPills from "./components/FilterPills";
+import ViewToggle from "./components/ViewToggle";
 
 const SAMPLE_FILTERS = [
-  { id: 'remote', label: 'Remote Only' },
-  { id: 'fulltime', label: 'Full Time' },
-  { id: 'contract', label: 'Contract' },
-  { id: 'ai', label: 'AI Projects' },
-  { id: 'web3', label: 'Web3' }
+  { id: "remote", label: "Remote Only" },
+  { id: "fulltime", label: "Full Time" },
+  { id: "contract", label: "Contract" },
+  { id: "ai", label: "AI Projects" },
+  { id: "web3", label: "Web3" },
 ];
 
 const SAMPLE_PROJECTS = [
   {
     id: 1,
-    title: 'AI Ethics Researcher',
-    company: 'EthicsAI',
-    location: 'Remote',
+    title: "AI Ethics Researcher",
+    company: "EthicsAI",
+    location: "Remote",
     rate: 75,
-    currency: '$',
+    currency: "$",
     matchScore: 92,
     ethicsScore: 95,
-    description: 'Looking for an experienced researcher to help develop and implement ethical AI guidelines for our machine learning models.',
-    tags: ['AI Ethics', 'Machine Learning', 'Research']
+    description:
+      "Looking for an experienced researcher to help develop and implement ethical AI guidelines for our machine learning models.",
+    tags: ["AI Ethics", "Machine Learning", "Research"],
   },
   // Add more sample projects as needed
 ];
 
 const Jobs = () => {
-  const [view, setView] = useState('grid');
-  const [activeFilters, setActiveFilters] = useState(['remote']);
+  const [view, setView] = useState("grid");
+  const [activeFilters, setActiveFilters] = useState(["remote"]);
 
   const handleFilterChange = (filterId) => {
-    setActiveFilters(prev =>
+    setActiveFilters((prev) =>
       prev.includes(filterId)
-        ? prev.filter(id => id !== filterId)
+        ? prev.filter((id) => id !== filterId)
         : [...prev, filterId]
     );
   };
@@ -60,11 +61,14 @@ const Jobs = () => {
           <ViewToggle view={view} onViewChange={setView} />
         </div>
 
-        <div className={view === 'grid'
-          ? 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
-          : 'space-y-6'
-        }>
-          {SAMPLE_PROJECTS.map(project => (
+        <div
+          className={
+            view === "grid"
+              ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              : "space-y-6"
+          }
+        >
+          {SAMPLE_PROJECTS.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>

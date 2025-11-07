@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const ViewToggle = ({ view, onViewChange }) => {
   return (
@@ -6,24 +6,26 @@ const ViewToggle = ({ view, onViewChange }) => {
       <button
         className={`
           rounded-md px-3 py-1.5 text-sm font-medium transition-colors
-          ${view === 'grid'
-            ? 'bg-white text-gray-900 shadow-sm'
-            : 'text-gray-500 hover:text-gray-900'
+          ${
+            view === "grid"
+              ? "bg-white text-gray-900 shadow-sm"
+              : "text-gray-500 hover:text-gray-900"
           }
         `}
-        onClick={() => onViewChange('grid')}
+        onClick={() => onViewChange("grid")}
       >
         Grid View
       </button>
       <button
         className={`
           rounded-md px-3 py-1.5 text-sm font-medium transition-colors
-          ${view === 'list'
-            ? 'bg-white text-gray-900 shadow-sm'
-            : 'text-gray-500 hover:text-gray-900'
+          ${
+            view === "list"
+              ? "bg-white text-gray-900 shadow-sm"
+              : "text-gray-500 hover:text-gray-900"
           }
         `}
-        onClick={() => onViewChange('list')}
+        onClick={() => onViewChange("list")}
       >
         List View
       </button>

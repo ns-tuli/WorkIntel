@@ -1,11 +1,11 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React from "react";
+import { NavLink } from "react-router-dom";
 
 const Sidebar = ({ isCollapsed }) => {
   const navItems = [
     {
-      name: 'Dashboard',
-      path: '/dashboard',
+      name: "Dashboard",
+      path: "/dashboard",
       icon: (
         <path
           strokeLinecap="round"
@@ -16,8 +16,8 @@ const Sidebar = ({ isCollapsed }) => {
       ),
     },
     {
-      name: 'Projects',
-      path: '/projects',
+      name: "Projects",
+      path: "/projects",
       icon: (
         <path
           strokeLinecap="round"
@@ -28,8 +28,8 @@ const Sidebar = ({ isCollapsed }) => {
       ),
     },
     {
-      name: 'Messages',
-      path: '/messages',
+      name: "Messages",
+      path: "/messages",
       icon: (
         <path
           strokeLinecap="round"
@@ -40,8 +40,8 @@ const Sidebar = ({ isCollapsed }) => {
       ),
     },
     {
-      name: 'Analytics',
-      path: '/analytics',
+      name: "Analytics",
+      path: "/analytics",
       icon: (
         <path
           strokeLinecap="round"
@@ -52,8 +52,8 @@ const Sidebar = ({ isCollapsed }) => {
       ),
     },
     {
-      name: 'Settings',
-      path: '/settings',
+      name: "Settings",
+      path: "/settings",
       icon: (
         <path
           strokeLinecap="round"
@@ -68,7 +68,7 @@ const Sidebar = ({ isCollapsed }) => {
   return (
     <aside
       className={`fixed left-0 top-0 z-40 h-screen border-r border-gray-200 bg-white transition-all duration-300 ease-in-out ${
-        isCollapsed ? 'w-20' : 'w-64'
+        isCollapsed ? "w-20" : "w-64"
       }`}
     >
       <div className="flex h-16 items-center justify-between border-b border-gray-200 px-4">
@@ -102,8 +102,8 @@ const Sidebar = ({ isCollapsed }) => {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      ? "bg-primary/10 text-primary"
+                      : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                   }`
                 }
               >
@@ -124,7 +124,7 @@ const Sidebar = ({ isCollapsed }) => {
         <div className="space-y-2">
           <div
             className={`rounded-lg bg-primary/5 p-4 ${
-              isCollapsed ? 'text-center' : ''
+              isCollapsed ? "text-center" : ""
             }`}
           >
             {!isCollapsed && (
@@ -136,7 +136,7 @@ const Sidebar = ({ isCollapsed }) => {
               </>
             )}
             <button className="w-full rounded-lg bg-primary px-3 py-2 text-xs font-medium text-white hover:bg-primary/90">
-              {isCollapsed ? 'Pro' : 'Upgrade Now'}
+              {isCollapsed ? "Pro" : "Upgrade Now"}
             </button>
           </div>
 

@@ -7,18 +7,21 @@ import Footer from "../../components/common/Footer";
 
 const Home = () => {
   return (
-    <div className="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
-      <div className="layout-container flex h-full grow flex-col">
-        <div className="flex flex-1 justify-center px-4 md:px-10 lg:px-20 xl:px-40 py-5">
-          <div className="layout-content-container flex w-full flex-col max-w-[1400px] flex-1">
-            <Header />
-            <main className="flex-grow">
-              <Hero />
-              <Stats />
-              <Features />
-            </main>
-            <Footer />
-          </div>
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+      {/* Main Container */}
+      <div className="flex flex-col flex-1 w-full">
+        {/* Remove inner padding/margin for full width */}
+        <div className="flex flex-col flex-1 w-full">
+          {/* Header */}
+          <Header />
+          {/* Main Content */}
+          <main className="flex flex-col flex-1 w-full">
+            <Hero />
+            <Stats />
+            <Features />
+          </main>
+          {/* Footer */}
+          <Footer />
         </div>
       </div>
 

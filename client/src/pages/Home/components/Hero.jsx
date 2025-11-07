@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const Hero = () => {
   return (
@@ -10,7 +10,8 @@ const Hero = () => {
               Transform Your Freelancing Journey with AI
             </h1>
             <h2 className="text-text-secondary text-xl font-normal leading-normal @[480px]:text-2xl max-w-[40ch]">
-              Join the future of work where AI-powered matching connects you with perfect opportunities while ensuring transparency and growth.
+              Join the future of work where AI-powered matching connects you
+              with perfect opportunities while ensuring transparency and growth.
             </h2>
           </div>
           <div className="flex flex-wrap gap-4">
@@ -21,27 +22,36 @@ const Hero = () => {
               <span className="truncate">Hire Talent</span>
             </button>
           </div>
-          
+
           <div className="flex flex-wrap gap-8 items-center text-text-secondary">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">verified</span>
+              <span className="material-symbols-outlined text-primary">
+                verified
+              </span>
               <span>Verified Talents</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">schedule</span>
+              <span className="material-symbols-outlined text-primary">
+                schedule
+              </span>
               <span>24/7 Support</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">security</span>
+              <span className="material-symbols-outlined text-primary">
+                security
+              </span>
               <span>Secure Payments</span>
             </div>
           </div>
         </div>
-        
+
         <div className="flex-1 relative min-h-[500px] @[864px]:min-h-[600px]">
-          <div 
-            className="w-full h-full absolute inset-0 bg-center bg-no-repeat bg-cover rounded-2xl" 
-            style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5_wnF_v_WN0GIMW0YeK8z4kL6FiLPvMUlU5W_9DOMD0Gc10mMru1kEFhcqSZYiZHJd83vx_TKlMCca0BdnpezUOwsyrXx9gElKZWZw3ZnTHxBfd7qCT1uTU5VsoIpAQ8nznats-RxdWDXe322Q_bNIFLLAJ8hpojFzWM3pUpHpv0u02zoNM4lZPyx1j3OK3VkCH4Dt2vLOprf74U3yl65p6a2_sHUmRIjJ6BaIlmXcRwB83i4VXq-l5bSI-PsZaGgTaawgBFvfas")'}}
+          <div
+            className="w-full h-full absolute inset-0 bg-center bg-no-repeat bg-cover rounded-2xl"
+            style={{
+              backgroundImage:
+                'url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5_wnF_v_WN0GIMW0YeK8z4kL6FiLPvMUlU5W_9DOMD0Gc10mMru1kEFhcqSZYiZHJd83vx_TKlMCca0BdnpezUOwsyrXx9gElKZWZw3ZnTHxBfd7qCT1uTU5VsoIpAQ8nznats-RxdWDXe322Q_bNIFLLAJ8hpojFzWM3pUpHpv0u02zoNM4lZPyx1j3OK3VkCH4Dt2vLOprf74U3yl65p6a2_sHUmRIjJ6BaIlmXcRwB83i4VXq-l5bSI-PsZaGgTaawgBFvfas")',
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent rounded-2xl"></div>
         </div>

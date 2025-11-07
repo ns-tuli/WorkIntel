@@ -26,6 +26,19 @@ const Sidebar = ({ isCollapsed }) => {
           d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"
         />
       ),
+      badge: "New",
+    },
+    {
+      name: "Job Board",
+      path: "/jobs",
+      icon: (
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+        />
+      ),
     },
     {
       name: "Messages",
@@ -50,6 +63,7 @@ const Sidebar = ({ isCollapsed }) => {
           d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
         />
       ),
+      badge: "Beta",
     },
     {
       name: "Settings",
@@ -115,7 +129,16 @@ const Sidebar = ({ isCollapsed }) => {
                 >
                   {item.icon}
                 </svg>
-                {!isCollapsed && <span>{item.name}</span>}
+                {!isCollapsed && (
+                  <div className="flex flex-1 items-center justify-between">
+                    <span>{item.name}</span>
+                    {item.badge && (
+                      <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                )}
               </NavLink>
             </li>
           ))}

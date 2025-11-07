@@ -1,5 +1,5 @@
-import React from 'react';
-import EthicsMeter from './EthicsMeter';
+import React from "react";
+import EthicsMeter from "./EthicsMeter";
 
 const ProjectCard = ({ project }) => {
   const {
@@ -11,7 +11,7 @@ const ProjectCard = ({ project }) => {
     matchScore,
     ethicsScore,
     description,
-    tags
+    tags,
   } = project;
 
   return (
@@ -19,19 +19,20 @@ const ProjectCard = ({ project }) => {
       <div className="flex items-start justify-between">
         <div>
           <h3 className="font-semibold text-gray-900">{title}</h3>
-          <p className="mt-1 text-sm text-gray-500">{company} • {location}</p>
+          <p className="mt-1 text-sm text-gray-500">
+            {company} • {location}
+          </p>
         </div>
         <div className="text-right">
           <p className="font-medium text-gray-900">
-            {currency}{rate}
+            {currency}
+            {rate}
             <span className="text-sm text-gray-500">/hr</span>
           </p>
         </div>
       </div>
 
-      <p className="mt-4 text-sm text-gray-600 line-clamp-2">
-        {description}
-      </p>
+      <p className="mt-4 text-sm text-gray-600 line-clamp-2">{description}</p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {tags.map((tag, index) => (
@@ -60,7 +61,7 @@ const ProjectCard = ({ project }) => {
 
       <EthicsMeter
         score={ethicsScore}
-        color={ethicsScore >= 80 ? 'green' : 'yellow'}
+        color={ethicsScore >= 80 ? "green" : "yellow"}
       />
     </div>
   );

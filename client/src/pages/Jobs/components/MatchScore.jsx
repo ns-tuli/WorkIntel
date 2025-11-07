@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const MatchScore = ({ score }) => {
   const circumference = 2 * Math.PI * 16;
@@ -28,9 +28,7 @@ const MatchScore = ({ score }) => {
           strokeWidth="2.5"
         />
       </svg>
-      <span className="absolute text-lg font-bold text-gray-900">
-        {score}%
-      </span>
+      <span className="absolute text-lg font-bold text-gray-900">{score}%</span>
     </div>
   );
 };

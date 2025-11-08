@@ -1,4 +1,4 @@
-//App.jsx
+// App.jsx
 import React from "react";
 import {
   BrowserRouter as Router,
@@ -7,13 +7,17 @@ import {
   Navigate,
 } from "react-router-dom";
 import Home from "./pages/Home";
+import Login from "./pages/Login/Login";
 import Layout from "./components/layout/Layout";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import ProjectList from "./pages/Projects/ProjectList";
 import ProjectDetails from "./pages/Projects/ProjectDetails";
 import Jobs from "./pages/Jobs/Jobs";
-import "./App.css";
 import MessagingApp from "./pages/Messages/components/ChatSidebar";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
+import ClientDashboard from "./pages/Client/ClientDashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
+import "./App.css";
 
 const App = () => {
   return (
@@ -21,9 +25,59 @@ const App = () => {
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
 
-        {/* Protected routes - Layout wrapper */}
-        <Route element={<Layout />}>
+        {/* Unauthorized page */}
+        <Route
+          path="/unauthorized"
+          element={
+            <div className="flex h-screen items-center justify-center">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                  Unauthorized Access
+                </h2>
+                <p className="text-gray-600 mb-4">
+                  You don't have permission to access this page.
+                </p>
+                
+                  href="/login"
+                  className="text-blue-600 hover:text-blue-700 font-medium"
+                >
+                  Go to Login
+                </a>
+              </div>
+            </div>
+          }
+        />
+
+        {/* Admin Dashboard */}
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Client Dashboard */}
+        <Route
+          path="/client/dashboard"
+          element={
+            <ProtectedRoute allowedRoles={["client"]}>
+              <ClientDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Service Provider Routes (Protected) - Layout wrapper */}
+        <Route
+          element={
+            <ProtectedRoute allowedRoles={["provider"]}>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
           {/* Dashboard */}
           <Route path="/dashboard" element={<Dashboard />} />
 
@@ -36,13 +90,8 @@ const App = () => {
           {/* Jobs section */}
           <Route path="/jobs" element={<Jobs />} />
 
-          {/* Messages section - Coming soon */}
-          <Route
-            path="/messages"
-            element={
-              <MessagingApp/>
-            }
-          />
+          {/* Messages section */}
+          <Route path="/messages" element={<MessagingApp />} />
 
           {/* Analytics section - Coming soon */}
           <Route

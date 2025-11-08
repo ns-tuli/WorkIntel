@@ -39,7 +39,7 @@ const App = () => {
                 <p className="text-gray-600 mb-4">
                   You don't have permission to access this page.
                 </p>
-                
+                <a
                   href="/login"
                   className="text-blue-600 hover:text-blue-700 font-medium"
                 >

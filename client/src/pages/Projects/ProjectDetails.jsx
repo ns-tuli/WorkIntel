@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import TaskBreakdown from "./components/TaskBreakdown";
 import RequirementsAnalysis from "./components/RequirementsAnalysis";
 import ProjectLock from "./components/ProjectLock";
+import { useNavigate } from "react-router-dom";
 
 // Mock data
 const mockTasks = [
@@ -129,15 +130,19 @@ const mockProject = {
 };
 
 const ProjectDetails = () => {
-  const [isLocked, setIsLocked] = useState(true);
+  const navigate= useNavigate()
+  const [isLocked, setIsLocked] = useState("Locked");
 
   const handleLockRequirements = () => {
-    setIsLocked(true);
+    setIsLocked("Locked");
   };
 
   const handleUnlockRequest = () => {
     //this would show a confirmation dialog and require both parties to agree
-    setIsLocked(false);
+    setTimeout(()=>{
+      navigate('/requirements')
+    }, 2000)   
+    setIsLocked("Pending")
   };
 
   const handlePaymentUpdate = (milestoneId) => {
@@ -158,6 +163,7 @@ const ProjectDetails = () => {
 
       {isLocked ? (
         <ProjectLock
+          isLocked={isLocked}
           project={mockProject}
           onUnlock={handleUnlockRequest}
           onUpdatePayment={handlePaymentUpdate}

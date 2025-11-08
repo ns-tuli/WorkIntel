@@ -18,6 +18,7 @@ import AdminDashboard from "./pages/Admin/AdminDashboard";
 import ClientDashboard from "./pages/Client/ClientDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
+import ProjectRequirements from "./pages/Projects/ProjectRequirements";
 
 const App = () => {
   return (
@@ -87,6 +88,9 @@ const App = () => {
             <Route path=":projectId" element={<ProjectDetails />} />
           </Route>
 
+          {/*Requirements */}
+          <Route path="/requirements" element={<ProjectRequirements />} />
+          
           {/* Jobs section */}
           <Route path="/jobs" element={<Jobs />} />
 

@@ -130,7 +130,7 @@ const ProjectLock = ({ isLocked, project, onUnlock, onUpdatePayment }) => {
             onClick={()=>onUnlock()}
             className="mt-3 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors"
           >
-            Request Unlock
+            Modify Agreement
           </button>
         </div>
       )}

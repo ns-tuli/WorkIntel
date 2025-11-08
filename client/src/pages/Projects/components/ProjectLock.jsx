@@ -1,6 +1,6 @@
 import React from "react";
 
-const ProjectLock = ({ project, onUnlock, onUpdatePayment }) => {
+const ProjectLock = ({ project, onUnlock, onUpdatePayment, isLocked }) => {
   return (
     <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
       <div className="mb-6 flex items-center justify-between">
@@ -27,12 +27,18 @@ const ProjectLock = ({ project, onUnlock, onUpdatePayment }) => {
             Requirements and payment terms are locked and agreed upon
           </p>
         </div>
+
+        {isLocked=="Pending" ? 
+        <div className="bg-green-200 border border-green-600 rounded-xl p-2">
+            Unlock Request Pending
+        </div> :
         <button
           onClick={onUnlock}
           className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
         >
           Request Unlock
         </button>
+        }
       </div>
 
       <div className="space-y-6">

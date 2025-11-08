@@ -1,6 +1,6 @@
 import React from "react";
 
-const ClientStatCard = ({ title, value, change, icon: Icon }) => {
+const ClientStatCard = ({ title, value, change, icon: Icon }) => { // eslint-disable-line no-unused-vars
   const isPositive = change >= 0;
 
   return (

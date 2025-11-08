@@ -21,7 +21,7 @@ const Layout = () => {
             : "ml-64 w-[calc(100%-16rem)]"
         } pt-16`}
       >
-        <div className="mx-auto max-w-7xl p-6">
+        <div className="">
           <Outlet />
         </div>
       </main>

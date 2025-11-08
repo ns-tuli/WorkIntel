@@ -13,6 +13,7 @@ import ProjectList from "./pages/Projects/ProjectList";
 import ProjectDetails from "./pages/Projects/ProjectDetails";
 import Jobs from "./pages/Jobs/Jobs";
 import "./App.css";
+import MessagingApp from "./pages/Messages/components/ChatSidebar";
 
 const App = () => {
   return (
@@ -39,17 +40,7 @@ const App = () => {
           <Route
             path="/messages"
             element={
-              <div className="flex h-[80vh] items-center justify-center">
-                <div className="text-center">
-                  <h2 className="mb-2 text-2xl font-bold text-gray-900">
-                    Messages Coming Soon
-                  </h2>
-                  <p className="text-gray-500">
-                    We're working hard to bring you a great messaging
-                    experience!
-                  </p>
-                </div>
-              </div>
+              <MessagingApp/>
             }
           />
 

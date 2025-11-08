@@ -7,7 +7,7 @@ const CTASection = () => {
       <div className="absolute inset-0 bg-primary/5"></div>
       <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className=" mx-auto px-4 relative z-10">
         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl backdrop-blur-sm bg-opacity-80">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-2xl">

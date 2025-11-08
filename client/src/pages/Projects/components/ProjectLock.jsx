@@ -30,13 +30,13 @@ const ProjectLock = ({ project, onUnlock, onUpdatePayment, isLocked }) => {
 
         {isLocked=="Pending" ? 
         <div className="bg-green-200 border border-green-600 rounded-xl p-2">
-            Unlock Request Pending
+            Redirecting to Agreement...
         </div> :
         <button
           onClick={onUnlock}
           className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
         >
-          Request Unlock
+          Modify Agreement
         </button>
         }
       </div>

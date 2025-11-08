@@ -1,5 +1,6 @@
 import React from "react";
 
+// eslint-disable-next-line no-unused-vars
 const AdminStatCard = ({ title, value, change, icon: Icon }) => {
   const isPositive = change >= 0;
 

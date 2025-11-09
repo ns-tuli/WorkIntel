@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
+import {useNavigate} from 'react-router-dom'
 import { Home, Users, Briefcase, MessageSquare, BarChart3, Settings, LogOut, Bell, Menu, TrendingUp, TrendingDown, AlertCircle, CheckCircle, Clock, DollarSign, Target, Activity } from 'lucide-react';
 
 // AdminSidebar Component
 const AdminSidebar = ({ sidebarOpen }) => {
+
+  const navigate= useNavigate()
+
   return (
     <div className={`${sidebarOpen ? 'w-64' : 'w-20'} bg-white border-r border-gray-200 transition-all duration-300 flex flex-col`}>
       <div className="p-4 border-b border-gray-200 flex items-center justify-between">
@@ -51,8 +55,8 @@ const AdminSidebar = ({ sidebarOpen }) => {
         </div>
       )}
 
-      <div className="p-4 border-t border-gray-200">
-        <button className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 w-full">
+      <div className="p-4 sticky bottom-0 border-t border-gray-200">
+        <button onClick={()=>navigate('/login')} className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 w-full">
           <LogOut size={20} />
           {sidebarOpen && <span>Logout</span>}
         </button>

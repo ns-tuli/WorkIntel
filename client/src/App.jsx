@@ -22,6 +22,11 @@ import AdminMessages from "./pages/Admin/AdminMessages";
 import AdminAnalytics from "./pages/Admin/AdminAnalytics";
 import AdminSettings from "./pages/Admin/AdminSettings";
 import ClientDashboard from "./pages/Client/ClientDashboard";
+import ClientMessages from "./pages/Client/ClientMessages";
+import ClientProjects from "./pages/Client/ClientProjects";
+import ClientProjectDetails from "./pages/Client/ClientProjectDetails";
+import ClientRequirements from "./pages/Client/ClientRequirements";
+import ClientLayout from "./components/layout/ClientLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 import ProjectRequirements from "./pages/Projects/ProjectRequirements";
@@ -77,15 +82,34 @@ const App = () => {
           <Route path="settings" element={<AdminSettings />} />
         </Route>
 
-        {/* Client Dashboard */}
+        {/* Client Routes (Protected) - Layout wrapper */}
         <Route
-          path="/client/dashboard"
+          path="/client/*"
           element={
             <ProtectedRoute allowedRoles={["client"]}>
-              <ClientDashboard />
+              <ClientLayout />
             </ProtectedRoute>
           }
-        />
+        >
+          {/* Dashboard */}
+          <Route path="dashboard" element={<ClientDashboard />} />
+          
+          {/* Messages */}
+          <Route path="messages" element={<ClientMessages />} />
+          
+          {/* Projects */}
+          <Route path="projects" element={<ClientProjects />} />
+          <Route path="projects/:projectId" element={<ClientProjectDetails />} />
+          <Route path="projects/:projectId/requirements" element={<ClientRequirements />} />
+          <Route path="find-providers" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Find Providers</h2><p className="text-gray-500">Provider search coming soon!</p></div></div>} />
+          <Route path="proposals" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Proposals</h2><p className="text-gray-500">Proposal management coming soon!</p></div></div>} />
+          <Route path="payments" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Payments</h2><p className="text-gray-500">Payment management coming soon!</p></div></div>} />
+          <Route path="analytics" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Analytics</h2><p className="text-gray-500">Analytics coming soon!</p></div></div>} />
+          <Route path="settings" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Settings</h2><p className="text-gray-500">Settings coming soon!</p></div></div>} />
+          
+          {/* Redirect */}
+          <Route index element={<Navigate to="dashboard" replace />} />
+        </Route>
 
         {/* Service Provider Routes (Protected) - Layout wrapper */}
         <Route

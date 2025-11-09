@@ -27,6 +27,7 @@ import ClientProjects from "./pages/Client/ClientProjects";
 import ClientProjectDetails from "./pages/Client/ClientProjectDetails";
 import ClientRequirements from "./pages/Client/ClientRequirements";
 import FindProviders from "./pages/Client/FindProviders";
+import ClientProposals from "./pages/Client/ClientProposals";
 import ClientAnalytics from "./pages/Client/ClientAnalytics";
 import ClientLayout from "./components/layout/ClientLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -107,11 +108,11 @@ const App = () => {
           {/* Find Providers */}
           <Route path="find-providers" element={<FindProviders />} />
           
+          {/* Proposals */}
+          <Route path="proposals" element={<ClientProposals />} />
+          
           {/* Analytics */}
           <Route path="analytics" element={<ClientAnalytics />} />
-          
-          {/* Coming Soon */}
-          <Route path="proposals" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Proposals</h2><p className="text-gray-500">Proposal management coming soon!</p></div></div>} />
           <Route path="payments" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Payments</h2><p className="text-gray-500">Payment management coming soon!</p></div></div>} />
           <Route path="settings" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Settings</h2><p className="text-gray-500">Settings coming soon!</p></div></div>} />
           

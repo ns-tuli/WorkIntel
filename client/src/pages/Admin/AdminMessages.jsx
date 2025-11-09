@@ -343,7 +343,7 @@ const AdminMessages = () => {
         </div>
 
         {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <div className="flex-1 px-5 py-4 space-y-3">
           {messages.map((message) => (
             <Message key={message.id} message={message} />
           ))}

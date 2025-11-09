@@ -26,6 +26,7 @@ import ClientMessages from "./pages/Client/ClientMessages";
 import ClientProjects from "./pages/Client/ClientProjects";
 import ClientProjectDetails from "./pages/Client/ClientProjectDetails";
 import ClientRequirements from "./pages/Client/ClientRequirements";
+import FindProviders from "./pages/Client/FindProviders";
 import ClientLayout from "./components/layout/ClientLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";

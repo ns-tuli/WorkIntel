@@ -16,7 +16,7 @@ const Sidebar = ({ isCollapsed }) => {
       ),
     },
     {
-      name: "Projects",
+      name: "My Projects",
       path: "/projects",
       icon: (
         <path
@@ -53,7 +53,7 @@ const Sidebar = ({ isCollapsed }) => {
       ),
     },
     {
-      name: "Analytics",
+      name: "My Analytics",
       path: "/analytics",
       icon: (
         <path

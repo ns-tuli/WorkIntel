@@ -1,63 +1,96 @@
-import React from "react";
-
+import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
 const Hero = () => {
   return (
-    <div className="py-16 sm:py-24 @container min-h-[90vh] flex items-center">
-      <div className="flex flex-col gap-12 px-4 @[864px]:flex-row @[864px]:items-center">
-        <div className="flex flex-col gap-10 flex-1 @[864px]:justify-center">
-          <div className="flex flex-col gap-6 text-left">
-            <h1 className="text-text-primary text-5xl font-black leading-tight tracking-[-0.033em] @[480px]:text-6xl lg:text-7xl max-w-[16ch]">
-              Transform Your Freelancing Journey with AI
-            </h1>
-            <h2 className="text-text-secondary text-xl font-normal leading-normal @[480px]:text-2xl max-w-[40ch]">
-              Join the future of work where AI-powered matching connects you
-              with perfect opportunities while ensuring transparency and growth.
-            </h2>
-          </div>
+    <div className="relative min-h-screen flex items-center bg-gradient-to-b from-slate-50 via-white to-slate-100 overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(15,23,42,0.05),transparent_60%)]"></div>
+      <div className="relative max-w-7xl mx-auto px-6 py-32 grid lg:grid-cols-2 gap-16 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-8"
+        >
+          
+
+          <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-slate-900 tracking-tight">
+            Empower Your <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-emerald-600">
+              Freelancing Journey
+            </span>
+          </h1>
+
+          <p className="text-lg text-slate-600 leading-relaxed max-w-xl">
+            Connect with projects tailored to your skills through AI-powered
+            matching. Work smarter, grow faster, and earn more — transparently.
+          </p>
+
           <div className="flex flex-wrap gap-4">
-            <button className="flex min-w-[180px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-8 bg-primary text-white text-lg font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-opacity">
-              <span className="truncate">Find Work</span>
+            <button className="group px-8 py-3.5 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-all duration-200 flex items-center gap-2 shadow-sm">
+              Find Work
+              <svg
+                className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
             </button>
-            <button className="flex min-w-[180px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-8 bg-white text-primary text-lg font-bold leading-normal tracking-[0.015em] border-2 border-primary hover:bg-primary-light transition-colors">
-              <span className="truncate">Hire Talent</span>
+            <button className="px-8 py-3.5 bg-white text-slate-900 rounded-lg font-semibold border border-slate-300 hover:bg-slate-50 transition-all duration-200 shadow-sm">
+              Hire Talent
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-8 items-center text-text-secondary">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">
-                verified
-              </span>
-              <span>Verified Talents</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">
-                schedule
-              </span>
-              <span>24/7 Support</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">
-                security
-              </span>
-              <span>Secure Payments</span>
-            </div>
+          <div className="flex flex-wrap gap-8 pt-4 border-t border-slate-200">
+            {["Verified Talents", "24/7 Support", "Secure Payments"].map(
+              (text, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-emerald-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span className="text-slate-700 text-sm font-medium">
+                    {text}
+                  </span>
+                </div>
+              )
+            )}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="flex-1 relative min-h-[500px] @[864px]:min-h-[600px]">
-          <div
-            className="w-full h-full absolute inset-0 bg-center bg-no-repeat bg-cover rounded-2xl"
-            style={{
-              backgroundImage:
-                'url("https://lh3.googleusercontent.com/aida-public/AB6AXuB5_wnF_v_WN0GIMW0YeK8z4kL6FiLPvMUlU5W_9DOMD0Gc10mMru1kEFhcqSZYiZHJd83vx_TKlMCca0BdnpezUOwsyrXx9gElKZWZw3ZnTHxBfd7qCT1uTU5VsoIpAQ8nznats-RxdWDXe322Q_bNIFLLAJ8hpojFzWM3pUpHpv0u02zoNM4lZPyx1j3OK3VkCH4Dt2vLOprf74U3yl65p6a2_sHUmRIjJ6BaIlmXcRwB83i4VXq-l5bSI-PsZaGgTaawgBFvfas")',
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent rounded-2xl"></div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          className="relative"
+        >
+          <div className="rounded-2xl overflow-hidden shadow-2xl border border-slate-200 bg-white/80 backdrop-blur-md">
+            <img
+              src="/public/ok.avif"
+              alt="Freelancer"
+              className="w-full h-[600px] object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
 };
 
-export default Hero;
+export default Hero

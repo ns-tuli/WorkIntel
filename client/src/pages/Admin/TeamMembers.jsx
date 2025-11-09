@@ -139,7 +139,7 @@ const TeamStats = () => {
   );
 };
 
-// Member Card Component
+// Member Card Component (refined styling)
 const MemberCard = ({ member, onExpand, isExpanded }) => {
   const getPerformanceColor = (performance) => {
     switch (performance) {
@@ -159,96 +159,113 @@ const MemberCard = ({ member, onExpand, isExpanded }) => {
   const getStatusColor = (status) => {
     switch (status) {
       case "active":
-        return "bg-emerald-500";
+        return "#10B981"; // emerald-500
       case "vacation":
-        return "bg-emerald-500";
+        return "#F59E0B"; // amber-500
       case "busy":
-        return "bg-red-500";
+        return "#EF4444"; // red-500
       default:
-        return "bg-gray-500";
+        return "#6B7280"; // gray-500
     }
   };
 
+  const performanceColor = getPerformanceColor(member.performance);
+
   return (
-    <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 fade-in">
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden transform hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
       <div className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-4">
-            <div
-              className={`w-12 h-12 rounded-xl flex items-center justify-center text-lg font-semibold text-white ${getPerformanceColor(
-                member.performance
-              )}`}
-            >
-              {member.avatar}
+            {/* Avatar with subtle gradient and ring */}
+            <div className="relative">
+              <div className={`w-14 h-14 rounded-full flex items-center justify-center text-lg font-semibold text-white`} style={{ background: 'linear-gradient(135deg,#7c3aed,#06b6d4)'}}>
+                {member.avatar}
+              </div>
+              <span
+                className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full ring-2 ring-white"
+                style={{ background: getStatusColor(member.status) }}
+                title={member.status}
+              />
             </div>
+
             <div>
-              <h3 className="font-semibold text-gray-900">{member.name}</h3>
-              <p className="text-sm text-gray-600">{member.role}</p>
+              <h3 className="font-semibold text-gray-900 text-lg">{member.name}</h3>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="text-sm text-gray-500">{member.role}</span>
+                <span className="text-xs px-2 py-0.5 bg-gray-100 rounded-full text-gray-600">{member.department}</span>
+              </div>
             </div>
           </div>
+
           <div className="flex items-center gap-2">
-            <div
-              className={`w-2 h-2 rounded-full ${getStatusColor(
-                member.status
-              )}`}
-            ></div>
-            <span className="text-sm text-gray-600 capitalize">
-              {member.status}
-            </span>
+            <button className="p-2 rounded-md text-gray-500 hover:bg-gray-50">
+              <MoreVertical className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
+        {/* Skills */}
         <div className="flex flex-wrap gap-2 mb-4">
-          {member.skills.slice(0, 3).map((skill, index) => (
+          {member.skills.map((skill, idx) => (
             <span
-              key={index}
-              className="px-2 py-1 bg-gray-100 rounded-lg text-xs text-gray-600"
+              key={idx}
+              className="text-xs px-3 py-1 rounded-full bg-gradient-to-r from-white to-gray-50 border border-gray-100 text-gray-700 hover:scale-105 transition-transform duration-150"
             >
               {skill}
             </span>
           ))}
-          {member.skills.length > 3 && (
-            <span className="px-2 py-1 bg-gray-100 rounded-lg text-xs text-gray-600">
-              +{member.skills.length - 3}
-            </span>
-          )}
         </div>
 
-        <div className="grid grid-cols-3 gap-4 text-sm mb-4">
-          <div className="flex items-center gap-2">
+        {/* Quick stats row */}
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <div className="flex items-center gap-3 text-sm text-gray-600">
             <Briefcase className="w-4 h-4 text-gray-400" />
-            <span>{member.activeProjects} active</span>
+            <div>
+              <div className="text-sm font-semibold text-gray-900">{member.activeProjects}</div>
+              <div className="text-xs text-gray-500">Active</div>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-3 text-sm text-gray-600">
             <CheckCircle className="w-4 h-4 text-gray-400" />
-            <span>{member.projectsCompleted} completed</span>
+            <div>
+              <div className="text-sm font-semibold text-gray-900">{member.projectsCompleted}</div>
+              <div className="text-xs text-gray-500">Completed</div>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-gray-400" />
-            <span>{member.onTimeDelivery}% on time</span>
+
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-1">
+              <div className="text-sm text-gray-600">On-time delivery</div>
+              <div className="text-sm font-semibold text-gray-900">{member.onTimeDelivery}%</div>
+            </div>
+            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div className={`h-2 ${performanceColor} rounded-full`} style={{ width: `${member.onTimeDelivery}%` }} />
+            </div>
           </div>
         </div>
 
-        <button
-          onClick={() => onExpand(member.id)}
-          className="w-full flex items-center justify-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors duration-200"
-        >
-          {isExpanded ? (
-            <>
-              <span>Show Less</span>
-              <ChevronUp className="w-4 h-4" />
-            </>
-          ) : (
-            <>
-              <span>Show More</span>
-              <ChevronDown className="w-4 h-4" />
-            </>
-          )}
-        </button>
+        {/* Actions */}
+        <div className="flex items-center gap-3 mt-4">
+          <a href={`mailto:${member.email}`} className="inline-flex items-center gap-2 px-3 py-2 bg-blue-50 text-blue-600 rounded-lg text-sm hover:bg-blue-100 transition">
+            <Mail className="w-4 h-4" />
+            Message
+          </a>
+
+          <a href={`tel:${member.phone.replace(/[^0-9+]/g, '')}`} className="inline-flex items-center gap-2 px-3 py-2 bg-gray-50 text-gray-700 rounded-lg text-sm hover:bg-gray-100 transition">
+            <Phone className="w-4 h-4" />
+            Call
+          </a>
+
+          <button onClick={() => onExpand(member.id)} className="ml-auto inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+            {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            <span>{isExpanded ? 'Less' : 'Details'}</span>
+          </button>
+        </div>
       </div>
 
       {isExpanded && (
-        <div className="px-6 pb-6 pt-2 border-t border-gray-100 space-y-4 fade-in">
+        <div className="px-6 pb-6 pt-2 border-t border-gray-100 space-y-4 bg-white">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
@@ -267,9 +284,7 @@ const MemberCard = ({ member, onExpand, isExpanded }) => {
             <div>
               <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
                 <Calendar className="w-4 h-4" />
-                <span>
-                  Joined {new Date(member.joinDate).toLocaleDateString()}
-                </span>
+                <span>Joined {new Date(member.joinDate).toLocaleDateString()}</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-600 mb-2">
                 <Users className="w-4 h-4" />
@@ -283,11 +298,11 @@ const MemberCard = ({ member, onExpand, isExpanded }) => {
           </div>
 
           <div className="flex justify-end gap-2">
-            <button className="px-4 py-2 text-sm text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors duration-200">
-              Message
+            <button className="px-4 py-2 text-sm text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors duration-200">
+              View Profile
             </button>
             <button className="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200">
-              View Profile
+              Remove
             </button>
           </div>
         </div>

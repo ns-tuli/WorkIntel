@@ -53,27 +53,34 @@ const ProjectList = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case "completed":
-        return "bg-green-100 text-green-700";
+        return "bg-emerald-100 text-emerald-700 border border-emerald-200";
       case "in_progress":
-        return "bg-blue-100 text-blue-700";
+        return "bg-blue-100 text-blue-700 border border-blue-200";
       case "pending":
-        return "bg-yellow-100 text-yellow-700";
+        return "bg-amber-100 text-amber-700 border border-amber-200";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-gray-100 text-gray-700 border border-gray-200";
     }
   };
 
   const getPriorityColor = (priority) => {
     switch (priority) {
       case "high":
-        return "bg-red-100 text-red-700";
+        return "bg-red-100 text-red-700 border border-red-200";
       case "medium":
-        return "bg-yellow-100 text-yellow-700";
+        return "bg-amber-100 text-amber-700 border border-amber-200";
       case "low":
-        return "bg-green-100 text-green-700";
+        return "bg-emerald-100 text-emerald-700 border border-emerald-200";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-gray-100 text-gray-700 border border-gray-200";
     }
+  };
+
+  const getProgressColor = (rate) => {
+    if (rate === 100) return "from-emerald-500 to-emerald-400";
+    if (rate >= 70) return "from-blue-500 to-blue-400";
+    if (rate >= 40) return "from-cyan-500 to-cyan-400";
+    return "from-gray-400 to-gray-300";
   };
 
   const filteredProjects = projects.filter((project) => {
@@ -159,83 +166,112 @@ const ProjectList = () => {
             : "space-y-4"
         }
       >
-        {filteredProjects.map((project) => (
+        {filteredProjects.map((project, index) => (
           <Link
             key={project.id}
             to={`/projects/${project.id}`}
-            className={`group block rounded-xl bg-white p-6 ring-1 ring-gray-200 transition-all hover:shadow-lg ${
-              view === "grid" ? "" : "hover:bg-gray-50"
+            className={`group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-md ring-1 ring-gray-900/5 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-4 ${
+              view === "grid" ? "" : "hover:from-gray-50 hover:to-gray-100/50"
             }`}
+            style={{ animationDelay: `${index * 100}ms` }}
           >
-            <div className="flex items-start justify-between">
-              <div>
+            {/* Decorative gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            
+            <div className="relative">
+              {/* Header with badges */}
+              <div className="flex items-start justify-between gap-3 mb-4">
                 <span
-                  className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${getStatusColor(
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm ${getStatusColor(
                     project.status
                   )}`}
                 >
+                  <span className={`size-1.5 rounded-full ${
+                    project.status === 'completed' ? 'bg-emerald-600' :
+                    project.status === 'in_progress' ? 'bg-blue-600' :
+                    'bg-amber-600'
+                  }`} />
                   {project.status.replace("_", " ")}
                 </span>
-                <h3 className="mt-2 font-semibold text-gray-900 group-hover:text-primary">
+                <span
+                  className={`rounded-full px-3 py-1.5 text-xs font-bold shadow-sm ${getPriorityColor(
+                    project.priority
+                  )}`}
+                >
+                  {project.priority} priority
+                </span>
+              </div>
+
+              {/* Project Title & Client */}
+              <div className="mb-4">
+                <h3 className="text-lg font-bold text-gray-900 transition-colors duration-200 group-hover:text-primary">
                   {project.title}
                 </h3>
-                <p className="mt-1 text-sm text-gray-500">{project.client}</p>
+                <p className="mt-1.5 flex items-center gap-1.5 text-sm text-gray-600">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                  {project.client}
+                </p>
               </div>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${getPriorityColor(
-                  project.priority
-                )}`}
-              >
-                {project.priority} priority
-              </span>
-            </div>
 
-            <div className="mt-4">
-              <div className="mb-2 flex items-center justify-between text-sm">
-                <span className="text-gray-500">Completion</span>
-                <span className="font-medium text-gray-900">
-                  {project.completionRate}%
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-gray-100">
-                <div
-                  className="h-2 rounded-full bg-primary"
-                  style={{ width: `${project.completionRate}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="mt-4 flex items-center justify-between">
-              <div className="flex -space-x-2">
-                {project.team.map((member) => (
+              {/* Progress Section */}
+              <div className="mb-5">
+                <div className="mb-2.5 flex items-center justify-between">
+                  <span className="text-sm font-semibold text-gray-700">Completion</span>
+                  <span className="text-sm font-bold tabular-nums text-gray-900">
+                    {project.completionRate}%
+                  </span>
+                </div>
+                <div className="relative h-3 overflow-hidden rounded-full bg-gray-200/80 shadow-inner">
                   <div
-                    key={member.id}
-                    className="inline-flex size-8 items-center justify-center rounded-full bg-gray-100 text-sm font-medium text-gray-900 ring-2 ring-white"
-                    title={member.name}
+                    className={`h-full rounded-full bg-gradient-to-r shadow-sm transition-all duration-1000 ease-out ${getProgressColor(project.completionRate)}`}
+                    style={{ width: `${project.completionRate}%` }}
                   >
-                    {member.avatar}
+                    {/* Animated shimmer effect */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer" 
+                         style={{ backgroundSize: '200% 100%' }} />
                   </div>
+                </div>
+              </div>
+
+              {/* Team & Budget Row */}
+              <div className="mb-4 flex items-center justify-between border-t border-gray-100 pt-4">
+                <div className="flex -space-x-2">
+                  {project.team.map((member) => (
+                    <div
+                      key={member.id}
+                      className="inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-primary/10 text-xs font-bold text-primary ring-2 ring-white shadow-sm transition-transform duration-200 hover:scale-110 hover:z-10"
+                      title={member.name}
+                    >
+                      {member.avatar}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-right">
+                  <p className="text-base font-bold text-gray-900">
+                    ${project.budget.toLocaleString()}
+                  </p>
+                  <p className="mt-0.5 flex items-center justify-end gap-1 text-xs text-gray-500">
+                    <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Due {project.dueDate}
+                  </p>
+                </div>
+              </div>
+
+              {/* Tech Tags */}
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-gray-700 shadow-sm ring-1 ring-gray-200/60 transition-colors duration-200 hover:bg-primary/5 hover:text-primary hover:ring-primary/20"
+                  >
+                    {tag}
+                  </span>
                 ))}
               </div>
-              <div className="text-right">
-                <p className="text-sm font-medium text-gray-900">
-                  ${project.budget.toLocaleString()}
-                </p>
-                <p className="mt-1 text-xs text-gray-500">
-                  Due {project.dueDate}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-600"
-                >
-                  {tag}
-                </span>
-              ))}
             </div>
           </Link>
         ))}

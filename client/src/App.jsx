@@ -19,6 +19,8 @@ import ClientDashboard from "./pages/Client/ClientDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 import ProjectRequirements from "./pages/Projects/ProjectRequirements";
+import Timesheet from "./pages/Timesheet/Timesheet";
+import SkillsHub from "./pages/SkillsHub/SkillsHub";
 
 const App = () => {
   return (
@@ -91,11 +93,17 @@ const App = () => {
           {/*Requirements */}
           <Route path="/requirements" element={<ProjectRequirements />} />
           
+          {/* Time & Earnings section */}
+          <Route path="/timesheet" element={<Timesheet />} />
+          
           {/* Jobs section */}
           <Route path="/jobs" element={<Jobs />} />
 
           {/* Messages section */}
           <Route path="/messages" element={<MessagingApp />} />
+
+          {/* Skills Hub - AI-Powered Skill Gap Analysis */}
+          <Route path="/skills" element={<SkillsHub />} />
 
           {/* Analytics section - Coming soon */}
           <Route

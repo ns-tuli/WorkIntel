@@ -106,10 +106,10 @@ const App = () => {
 
           {/*Requirements */}
           <Route path="/requirements" element={<ProjectRequirements />} />
-          
+
           {/* Time & Earnings section */}
           <Route path="/timesheet" element={<Timesheet />} />
-          
+
           {/* Jobs section */}
           <Route path="/jobs" element={<Jobs />} />
 

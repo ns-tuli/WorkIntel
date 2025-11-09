@@ -238,7 +238,7 @@ const AdminMessages = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-4rem)] flex bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm">
+    <div className="h-[calc(100vh-4rem)] w-full flex bg-white overflow-hidden">
       {/* Left Sidebar */}
       <div className="w-80 flex flex-col border-r border-gray-100 bg-gray-50/30">
         {/* Search and New Chat */}

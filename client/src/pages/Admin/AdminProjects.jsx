@@ -24,7 +24,8 @@ const projectsData = [
   {
     id: 1,
     title: "E-commerce Platform Redesign",
-    description: "Complete overhaul of the main e-commerce platform with modern UI/UX",
+    description:
+      "Complete overhaul of the main e-commerce platform with modern UI/UX",
     status: "In Progress",
     progress: 82,
     priority: "High",
@@ -44,7 +45,11 @@ const projectsData = [
       totalMilestones: 6,
     },
     recentActivity: [
-      { type: "milestone", text: "Frontend deployment completed", date: "2d ago" },
+      {
+        type: "milestone",
+        text: "Frontend deployment completed",
+        date: "2d ago",
+      },
       { type: "task", text: "Payment integration finished", date: "4d ago" },
     ],
     tags: ["Frontend", "UI/UX", "E-commerce"],
@@ -103,7 +108,11 @@ const projectsData = [
       totalMilestones: 8,
     },
     recentActivity: [
-      { type: "milestone", text: "Architecture review completed", date: "1d ago" },
+      {
+        type: "milestone",
+        text: "Architecture review completed",
+        date: "1d ago",
+      },
       { type: "task", text: "Initial setup done", date: "5d ago" },
     ],
     tags: ["Backend", "API", "Microservices"],
@@ -155,16 +164,22 @@ const ProjectStats = () => {
           <div className="p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900">{stat.value}</h3>
+                <h3 className="text-2xl font-bold text-gray-900">
+                  {stat.value}
+                </h3>
                 <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
               </div>
-              <div className={`p-3 rounded-xl ${stat.bgColor} text-white transform group-hover:scale-110 transition-transform duration-300`}>
+              <div
+                className={`p-3 rounded-xl ${stat.bgColor} text-white transform group-hover:scale-110 transition-transform duration-300`}
+              >
                 <stat.icon className="w-5 h-5" />
               </div>
             </div>
             <p className="text-sm text-gray-500">{stat.trend}</p>
           </div>
-          <div className={`absolute bottom-0 left-0 right-0 h-1 ${stat.bgColor} opacity-50 group-hover:opacity-100 transition-opacity duration-300`} />
+          <div
+            className={`absolute bottom-0 left-0 right-0 h-1 ${stat.bgColor} opacity-50 group-hover:opacity-100 transition-opacity duration-300`}
+          />
         </div>
       ))}
     </div>
@@ -204,10 +219,10 @@ const ProjectCard = ({ project }) => {
   };
 
   const formatBudget = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
     }).format(amount);
   };
 
@@ -224,11 +239,17 @@ const ProjectCard = ({ project }) => {
               <h3 className="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                 {project.title}
               </h3>
-              <div className={`px-3 py-1 rounded-full text-xs font-medium border ${getPriorityColor(project.priority)}`}>
+              <div
+                className={`px-3 py-1 rounded-full text-xs font-medium border ${getPriorityColor(
+                  project.priority
+                )}`}
+              >
                 {project.priority}
               </div>
             </div>
-            <p className="text-sm text-gray-600 line-clamp-2">{project.description}</p>
+            <p className="text-sm text-gray-600 line-clamp-2">
+              {project.description}
+            </p>
           </div>
           <button className="p-2 hover:bg-gray-50 rounded-lg transition-colors duration-200">
             <MoreVertical className="w-5 h-5 text-gray-400" />
@@ -239,11 +260,15 @@ const ProjectCard = ({ project }) => {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
           <div className="p-3 bg-gray-50 rounded-lg">
             <div className="text-xs text-gray-500 mb-1">Progress</div>
-            <div className="text-lg font-semibold text-gray-900">{project.progress}%</div>
+            <div className="text-lg font-semibold text-gray-900">
+              {project.progress}%
+            </div>
           </div>
           <div className="p-3 bg-gray-50 rounded-lg">
             <div className="text-xs text-gray-500 mb-1">Budget</div>
-            <div className="text-lg font-semibold text-gray-900">{formatBudget(project.budget)}</div>
+            <div className="text-lg font-semibold text-gray-900">
+              {formatBudget(project.budget)}
+            </div>
           </div>
           <div className="p-3 bg-gray-50 rounded-lg">
             <div className="text-xs text-gray-500 mb-1">Tasks</div>
@@ -254,7 +279,8 @@ const ProjectCard = ({ project }) => {
           <div className="p-3 bg-gray-50 rounded-lg">
             <div className="text-xs text-gray-500 mb-1">Milestones</div>
             <div className="text-lg font-semibold text-gray-900">
-              {project.metrics.milestonesAchieved}/{project.metrics.totalMilestones}
+              {project.metrics.milestonesAchieved}/
+              {project.metrics.totalMilestones}
             </div>
           </div>
         </div>
@@ -263,8 +289,14 @@ const ProjectCard = ({ project }) => {
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <div className={`w-3 h-3 rounded-full ${getStatusColor(project.status)}`} />
-              <span className="text-sm font-medium text-gray-700">{project.status}</span>
+              <div
+                className={`w-3 h-3 rounded-full ${getStatusColor(
+                  project.status
+                )}`}
+              />
+              <span className="text-sm font-medium text-gray-700">
+                {project.status}
+              </span>
             </div>
             <span className="text-sm text-gray-500">
               Due {new Date(project.endDate).toLocaleDateString()}
@@ -272,7 +304,9 @@ const ProjectCard = ({ project }) => {
           </div>
           <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
             <div
-              className={`h-full ${getStatusColor(project.status)} transition-all duration-500`}
+              className={`h-full ${getStatusColor(
+                project.status
+              )} transition-all duration-500`}
               style={{ width: `${project.progress}%` }}
             />
           </div>
@@ -310,11 +344,15 @@ const ProjectCard = ({ project }) => {
               )}
             </div>
           </div>
-          
+
           {/* Trend Indicator */}
-          <div className={`flex items-center gap-1 ${
-            project.trend === "up" ? "text-emerald-500" : "text-red-500"
-          } bg-${project.trend === "up" ? "emerald" : "red"}-50 px-2 py-1 rounded-md`}>
+          <div
+            className={`flex items-center gap-1 ${
+              project.trend === "up" ? "text-emerald-500" : "text-red-500"
+            } bg-${
+              project.trend === "up" ? "emerald" : "red"
+            }-50 px-2 py-1 rounded-md`}
+          >
             {project.trend === "up" ? (
               <ArrowUpRight className="w-4 h-4" />
             ) : (
@@ -330,7 +368,9 @@ const ProjectCard = ({ project }) => {
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <Clock className="w-4 h-4" />
           <span>{project.recentActivity[0].text}</span>
-          <span className="text-gray-400 text-xs">• {project.recentActivity[0].date}</span>
+          <span className="text-gray-400 text-xs">
+            • {project.recentActivity[0].date}
+          </span>
         </div>
       </div>
     </div>
@@ -402,18 +442,24 @@ const AdminProjects = () => {
     return (
       (!filters.search ||
         project.title.toLowerCase().includes(filters.search.toLowerCase()) ||
-        project.description.toLowerCase().includes(filters.search.toLowerCase())) &&
-      (!filters.status || project.status.toLowerCase() === filters.status.toLowerCase()) &&
-      (!filters.priority || project.priority.toLowerCase() === filters.priority.toLowerCase())
+        project.description
+          .toLowerCase()
+          .includes(filters.search.toLowerCase())) &&
+      (!filters.status ||
+        project.status.toLowerCase() === filters.status.toLowerCase()) &&
+      (!filters.priority ||
+        project.priority.toLowerCase() === filters.priority.toLowerCase())
     );
   });
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="w-full">
       {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Projects Overview</h1>
-        <p className="text-gray-600">
+      <div className="mb-6">
+        <h1 className="text-2xl font-semibold text-gray-900 mb-1">
+          Projects Overview
+        </h1>
+        <p className="text-sm text-gray-600">
           Track and manage all projects in your organization
         </p>
       </div>
@@ -425,7 +471,7 @@ const AdminProjects = () => {
       <Filters onFilterChange={handleFilterChange} />
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-4">
         {filteredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
@@ -436,8 +482,12 @@ const AdminProjects = () => {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
             <AlertCircle className="w-8 h-8 text-gray-400" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">No projects found</h3>
-          <p className="text-gray-600">Try adjusting your filters or search term</p>
+          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+            No projects found
+          </h3>
+          <p className="text-gray-600">
+            Try adjusting your filters or search term
+          </p>
         </div>
       )}
     </div>

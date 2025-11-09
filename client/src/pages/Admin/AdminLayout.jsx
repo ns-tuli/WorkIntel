@@ -17,7 +17,7 @@ const AdminSidebar = ({ sidebarOpen }) => {
     <div
       className={`${
         sidebarOpen ? "w-64" : "w-20"
-      } bg-white border-r border-gray-200 transition-all duration-300 flex flex-col`}
+      } h-screen bg-white border-r border-gray-200 transition-all duration-300 flex flex-col`}
     >
       <div className="p-4 border-b border-gray-200 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -189,16 +189,16 @@ const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="absolute inset-0 flex bg-gray-50">
       <AdminSidebar sidebarOpen={sidebarOpen} />
 
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col w-full">
         <AdminHeader
           sidebarOpen={sidebarOpen}
           setSidebarOpen={setSidebarOpen}
         />
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 w-full px-6">
           <Outlet />
         </main>
       </div>

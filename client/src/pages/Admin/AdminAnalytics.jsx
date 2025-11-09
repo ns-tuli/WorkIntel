@@ -1,5 +1,12 @@
 import React from "react";
-import { BarChart3, TrendingUp, Users, Clock, DollarSign, Target } from 'lucide-react';
+import {
+  BarChart3,
+  TrendingUp,
+  Users,
+  Clock,
+  DollarSign,
+  Target,
+} from "lucide-react";
 
 const PerformanceMetric = ({ label, value, change, trend }) => (
   <div className="flex items-center justify-between py-2">
@@ -7,8 +14,12 @@ const PerformanceMetric = ({ label, value, change, trend }) => (
     <div className="flex items-center gap-2">
       <span className="font-semibold">{value}</span>
       {change && (
-        <span className={`text-xs ${trend === 'up' ? 'text-green-600' : 'text-red-600'}`}>
-          {trend === 'up' ? '↑' : '↓'} {change}
+        <span
+          className={`text-xs ${
+            trend === "up" ? "text-green-600" : "text-red-600"
+          }`}
+        >
+          {trend === "up" ? "↑" : "↓"} {change}
         </span>
       )}
     </div>
@@ -18,7 +29,12 @@ const PerformanceMetric = ({ label, value, change, trend }) => (
 const AdminAnalytics = () => {
   const metrics = [
     { label: "Conversion Rate", value: "3.2%", change: "0.8%", trend: "up" },
-    { label: "Avg. Response Time", value: "2.4h", change: "0.5h", trend: "down" },
+    {
+      label: "Avg. Response Time",
+      value: "2.4h",
+      change: "0.5h",
+      trend: "down",
+    },
     { label: "Client Satisfaction", value: "94%", change: "2%", trend: "up" },
   ];
 
@@ -26,8 +42,12 @@ const AdminAnalytics = () => {
     <div className="space-y-6 fade-in">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Analytics Overview</h2>
-          <p className="text-sm text-gray-500 mt-1">Detailed insights and performance metrics</p>
+          <h2 className="text-2xl font-bold text-gray-900">
+            Analytics Overview
+          </h2>
+          <p className="text-sm text-gray-500 mt-1">
+            Detailed insights and performance metrics
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <select className="px-3 py-1.5 border border-gray-300 rounded-lg text-sm bg-white">
@@ -80,17 +100,24 @@ const AdminAnalytics = () => {
         <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="font-semibold text-gray-900">Performance Metrics</h3>
-              <p className="text-sm text-gray-500 mt-1">Key indicators and trends</p>
+              <h3 className="font-semibold text-gray-900">
+                Performance Metrics
+              </h3>
+              <p className="text-sm text-gray-500 mt-1">
+                Key indicators and trends
+              </p>
             </div>
             <div className="p-3 bg-blue-50 rounded-lg">
               <BarChart3 size={20} className="text-blue-600" />
             </div>
           </div>
-          
+
           <div className="mt-4 space-y-4">
             {metrics.map((metric, i) => (
-              <div key={i} className={`${i !== 0 ? 'border-t border-gray-100 pt-4' : ''}`}>
+              <div
+                key={i}
+                className={`${i !== 0 ? "border-t border-gray-100 pt-4" : ""}`}
+              >
                 <PerformanceMetric {...metric} />
               </div>
             ))}
@@ -102,9 +129,9 @@ const AdminAnalytics = () => {
               <span>68%</span>
             </div>
             <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-blue-500 rounded-full transition-all duration-500" 
-                style={{ width: '68%' }}
+              <div
+                className="h-full bg-blue-500 rounded-full transition-all duration-500"
+                style={{ width: "68%" }}
               />
             </div>
           </div>
@@ -114,7 +141,9 @@ const AdminAnalytics = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="font-semibold text-gray-900">Success Metrics</h3>
-              <p className="text-sm text-gray-500 mt-1">Project completion analytics</p>
+              <p className="text-sm text-gray-500 mt-1">
+                Project completion analytics
+              </p>
             </div>
             <div className="p-3 bg-green-50 rounded-lg">
               <Target size={20} className="text-green-600" />
@@ -128,7 +157,10 @@ const AdminAnalytics = () => {
                 <span className="font-medium">92%</span>
               </div>
               <div className="h-2 bg-gray-200 rounded-full">
-                <div className="h-2 bg-green-500 rounded-full transition-all duration-500" style={{ width: '92%' }}></div>
+                <div
+                  className="h-2 bg-green-500 rounded-full transition-all duration-500"
+                  style={{ width: "92%" }}
+                ></div>
               </div>
             </div>
             <div>
@@ -137,7 +169,10 @@ const AdminAnalytics = () => {
                 <span className="font-medium">87%</span>
               </div>
               <div className="h-2 bg-gray-200 rounded-full">
-                <div className="h-2 bg-blue-500 rounded-full transition-all duration-500" style={{ width: '87%' }}></div>
+                <div
+                  className="h-2 bg-blue-500 rounded-full transition-all duration-500"
+                  style={{ width: "87%" }}
+                ></div>
               </div>
             </div>
             <div>
@@ -146,7 +181,10 @@ const AdminAnalytics = () => {
                 <span className="font-medium">94%</span>
               </div>
               <div className="h-2 bg-gray-200 rounded-full">
-                <div className="h-2 bg-purple-500 rounded-full transition-all duration-500" style={{ width: '94%' }}></div>
+                <div
+                  className="h-2 bg-purple-500 rounded-full transition-all duration-500"
+                  style={{ width: "94%" }}
+                ></div>
               </div>
             </div>
           </div>

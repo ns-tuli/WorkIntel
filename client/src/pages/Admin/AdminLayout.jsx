@@ -18,7 +18,7 @@ const AdminSidebar = ({ sidebarOpen }) => {
     <div
       className={`${
         sidebarOpen ? "w-64" : "w-20"
-      } h-screen bg-white border-r border-gray-200 transition-all duration-300 flex flex-col`}
+      } h-full bg-white border-r border-gray-200 transition-all duration-300 flex flex-col`}
     >
       <div className="p-4 border-b border-gray-200 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -124,7 +124,7 @@ const AdminSidebar = ({ sidebarOpen }) => {
         </div>
       </nav>
 
-      <div className="p-4 border-t border-gray-200">
+      <div className="p-4 border-t border-gray-200 sticky bottom-0">
         <button className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 w-full">
           <LogOut size={20} />
           {sidebarOpen && <span onClick={()=>navigate('/login')}>Logout</span>}
@@ -191,8 +191,9 @@ const AdminLayout = () => {
 
   return (
     <div className="absolute inset-0 flex bg-gray-50">
+      <div className="sticky top-0 left-0 h-[1000px]">
       <AdminSidebar sidebarOpen={sidebarOpen} />
-
+      </div>
       <div className="flex-1 flex flex-col w-full">
         <AdminHeader
           sidebarOpen={sidebarOpen}

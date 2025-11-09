@@ -119,50 +119,52 @@ const ProjectStats = () => {
       label: "Active Projects",
       value: "12",
       icon: BarChart,
-      color: "bg-blue-500",
       trend: "+2 this month",
+      bgColor: "bg-gradient-to-br from-blue-500 to-blue-600",
     },
     {
       label: "On Track",
       value: "85%",
       icon: CheckCircle,
-      color: "bg-emerald-500",
       trend: "3 need attention",
+      bgColor: "bg-gradient-to-br from-emerald-500 to-emerald-600",
     },
     {
       label: "Total Budget",
       value: "$240K",
       icon: DollarSign,
-      color: "bg-violet-500",
       trend: "$45K remaining",
+      bgColor: "bg-gradient-to-br from-violet-500 to-violet-600",
     },
     {
       label: "Team Velocity",
       value: "94%",
       icon: Timer,
-      color: "bg-amber-500",
       trend: "+5% vs last month",
+      bgColor: "bg-gradient-to-br from-amber-500 to-amber-600",
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6 fade-in">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
       {stats.map((stat, index) => (
         <div
           key={index}
-          className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg transition-shadow duration-300"
-          style={{ animationDelay: `${index * 100}ms` }}
+          className="relative overflow-hidden bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-all duration-300 group"
         >
-          <div className="flex justify-between items-start mb-4">
-            <div>
-              <p className="text-sm text-gray-600">{stat.label}</p>
-              <h3 className="text-2xl font-bold mt-1">{stat.value}</h3>
+          <div className="p-6">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900">{stat.value}</h3>
+                <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
+              </div>
+              <div className={`p-3 rounded-xl ${stat.bgColor} text-white transform group-hover:scale-110 transition-transform duration-300`}>
+                <stat.icon className="w-5 h-5" />
+              </div>
             </div>
-            <div className={`p-3 rounded-xl ${stat.color} bg-opacity-10`}>
-              <stat.icon className={`w-5 h-5 ${stat.color.replace("bg-", "text-")}`} />
-            </div>
+            <p className="text-sm text-gray-500">{stat.trend}</p>
           </div>
-          <p className="text-sm text-gray-500">{stat.trend}</p>
+          <div className={`absolute bottom-0 left-0 right-0 h-1 ${stat.bgColor} opacity-50 group-hover:opacity-100 transition-opacity duration-300`} />
         </div>
       ))}
     </div>
@@ -189,124 +191,146 @@ const ProjectCard = ({ project }) => {
   const getPriorityColor = (priority) => {
     switch (priority.toLowerCase()) {
       case "critical":
-        return "text-red-500";
+        return "text-red-500 border-red-200 bg-red-50";
       case "high":
-        return "text-orange-500";
+        return "text-orange-500 border-orange-200 bg-orange-50";
       case "medium":
-        return "text-yellow-500";
+        return "text-yellow-600 border-yellow-200 bg-yellow-50";
       case "low":
-        return "text-blue-500";
+        return "text-blue-500 border-blue-200 bg-blue-50";
       default:
-        return "text-gray-500";
+        return "text-gray-500 border-gray-200 bg-gray-50";
     }
   };
 
+  const formatBudget = (amount) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0
+    }).format(amount);
+  };
+
   return (
-    <div className="bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-all duration-300 fade-in">
+    <div className="group bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-all duration-300">
+      {/* Status Bar - Top line indicator */}
+      <div className={`h-1 ${getStatusColor(project.status)} w-full`} />
+
       <div className="p-6">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <h3 className="text-lg font-semibold text-gray-900">{project.title}</h3>
-              <div className={`px-2.5 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)} bg-opacity-10 text-${getStatusColor(project.status).replace("bg-", "")}`}>
-                {project.status}
+        {/* Header with Priority Badge */}
+        <div className="flex items-start justify-between gap-4 mb-5">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-2">
+              <h3 className="text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                {project.title}
+              </h3>
+              <div className={`px-3 py-1 rounded-full text-xs font-medium border ${getPriorityColor(project.priority)}`}>
+                {project.priority}
               </div>
             </div>
-            <p className="text-sm text-gray-600 mt-1">{project.description}</p>
+            <p className="text-sm text-gray-600 line-clamp-2">{project.description}</p>
           </div>
           <button className="p-2 hover:bg-gray-50 rounded-lg transition-colors duration-200">
             <MoreVertical className="w-5 h-5 text-gray-400" />
           </button>
         </div>
 
-        {/* Progress and Budget */}
-        <div className="grid grid-cols-2 gap-4 mb-4">
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-sm text-gray-600">Progress</span>
-              <span className="text-sm font-medium">{project.progress}%</span>
-            </div>
-            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-              <div
-                className={`h-2 ${getStatusColor(project.status)}`}
-                style={{ width: `${project.progress}%` }}
-              />
+        {/* Key Metrics Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <div className="p-3 bg-gray-50 rounded-lg">
+            <div className="text-xs text-gray-500 mb-1">Progress</div>
+            <div className="text-lg font-semibold text-gray-900">{project.progress}%</div>
+          </div>
+          <div className="p-3 bg-gray-50 rounded-lg">
+            <div className="text-xs text-gray-500 mb-1">Budget</div>
+            <div className="text-lg font-semibold text-gray-900">{formatBudget(project.budget)}</div>
+          </div>
+          <div className="p-3 bg-gray-50 rounded-lg">
+            <div className="text-xs text-gray-500 mb-1">Tasks</div>
+            <div className="text-lg font-semibold text-gray-900">
+              {project.metrics.tasksCompleted}/{project.metrics.totalTasks}
             </div>
           </div>
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-sm text-gray-600">Budget Spent</span>
-              <span className="text-sm font-medium">
-                {((project.spent / project.budget) * 100).toFixed(0)}%
-              </span>
-            </div>
-            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-              <div
-                className="h-2 bg-violet-500"
-                style={{ width: `${(project.spent / project.budget) * 100}%` }}
-              />
+          <div className="p-3 bg-gray-50 rounded-lg">
+            <div className="text-xs text-gray-500 mb-1">Milestones</div>
+            <div className="text-lg font-semibold text-gray-900">
+              {project.metrics.milestonesAchieved}/{project.metrics.totalMilestones}
             </div>
           </div>
         </div>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tags.map((tag, index) => (
-            <span
-              key={index}
-              className="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Team */}
-        <div className="flex items-center justify-between">
-          <div className="flex -space-x-2">
-            {project.team.map((member) => (
-              <div
-                key={member.id}
-                className="w-8 h-8 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs font-medium"
-                title={member.name}
-              >
-                {member.avatar}
-              </div>
-            ))}
-          </div>
-          <div className="flex items-center gap-4">
+        {/* Progress Bar - Refined */}
+        <div className="mb-6">
+          <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-gray-400" />
-              <span className="text-sm text-gray-600">
-                Due {new Date(project.endDate).toLocaleDateString()}
-              </span>
+              <div className={`w-3 h-3 rounded-full ${getStatusColor(project.status)}`} />
+              <span className="text-sm font-medium text-gray-700">{project.status}</span>
             </div>
-            <div className={`flex items-center gap-1 ${project.trend === "up" ? "text-emerald-500" : "text-red-500"}`}>
-              {project.trend === "up" ? (
-                <ArrowUpRight className="w-4 h-4" />
-              ) : (
-                <ArrowDownRight className="w-4 h-4" />
+            <span className="text-sm text-gray-500">
+              Due {new Date(project.endDate).toLocaleDateString()}
+            </span>
+          </div>
+          <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className={`h-full ${getStatusColor(project.status)} transition-all duration-500`}
+              style={{ width: `${project.progress}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Team and Tags */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            {/* Team Members */}
+            <div className="flex -space-x-2">
+              {project.team.map((member) => (
+                <div
+                  key={member.id}
+                  className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 text-white border-2 border-white flex items-center justify-center text-xs font-medium shadow-sm"
+                  title={`${member.name} - ${member.role}`}
+                >
+                  {member.avatar}
+                </div>
+              ))}
+            </div>
+            {/* Tags */}
+            <div className="flex gap-2">
+              {project.tags.slice(0, 2).map((tag, index) => (
+                <span
+                  key={index}
+                  className="px-2 py-1 bg-gray-100 text-gray-600 rounded-md text-xs font-medium"
+                >
+                  {tag}
+                </span>
+              ))}
+              {project.tags.length > 2 && (
+                <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded-md text-xs font-medium">
+                  +{project.tags.length - 2}
+                </span>
               )}
-              <span className="text-sm">{project.trendValue}</span>
             </div>
+          </div>
+          
+          {/* Trend Indicator */}
+          <div className={`flex items-center gap-1 ${
+            project.trend === "up" ? "text-emerald-500" : "text-red-500"
+          } bg-${project.trend === "up" ? "emerald" : "red"}-50 px-2 py-1 rounded-md`}>
+            {project.trend === "up" ? (
+              <ArrowUpRight className="w-4 h-4" />
+            ) : (
+              <ArrowDownRight className="w-4 h-4" />
+            )}
+            <span className="text-sm font-medium">{project.trendValue}</span>
           </div>
         </div>
       </div>
 
-      {/* Recent Activity */}
-      <div className="border-t border-gray-100 px-6 py-4 bg-gray-50 rounded-b-xl">
-        <h4 className="text-sm font-medium text-gray-900 mb-2">Recent Activity</h4>
-        <div className="space-y-2">
-          {project.recentActivity.map((activity, index) => (
-            <div key={index} className="flex items-start gap-2">
-              <div className={`mt-1 w-2 h-2 rounded-full ${activity.type === "milestone" ? "bg-purple-500" : "bg-blue-500"}`} />
-              <div>
-                <p className="text-sm text-gray-600">{activity.text}</p>
-                <p className="text-xs text-gray-400">{activity.date}</p>
-              </div>
-            </div>
-          ))}
+      {/* Recent Activity - More Compact */}
+      <div className="border-t border-gray-100 px-6 py-3 bg-gray-50">
+        <div className="flex items-center gap-2 text-sm text-gray-600">
+          <Clock className="w-4 h-4" />
+          <span>{project.recentActivity[0].text}</span>
+          <span className="text-gray-400 text-xs">• {project.recentActivity[0].date}</span>
         </div>
       </div>
     </div>
@@ -316,13 +340,13 @@ const ProjectCard = ({ project }) => {
 // Filters Component
 const Filters = ({ onFilterChange }) => {
   return (
-    <div className="flex flex-wrap gap-4 mb-6">
+    <div className="flex flex-wrap items-center gap-4 p-4 mb-6 bg-white rounded-xl border border-gray-200">
       <div className="flex-1 min-w-64">
         <div className="relative">
           <input
             type="text"
             placeholder="Search projects..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-10 pr-4 py-2 bg-gray-50 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow"
             onChange={(e) => onFilterChange("search", e.target.value)}
           />
           <Search className="absolute left-3 top-2.5 w-5 h-5 text-gray-400" />
@@ -330,7 +354,7 @@ const Filters = ({ onFilterChange }) => {
       </div>
 
       <select
-        className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="px-4 py-2 bg-gray-50 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow text-gray-600"
         onChange={(e) => onFilterChange("status", e.target.value)}
       >
         <option value="">All Status</option>
@@ -341,7 +365,7 @@ const Filters = ({ onFilterChange }) => {
       </select>
 
       <select
-        className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="px-4 py-2 bg-gray-50 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow text-gray-600"
         onChange={(e) => onFilterChange("priority", e.target.value)}
       >
         <option value="">All Priority</option>
@@ -351,7 +375,7 @@ const Filters = ({ onFilterChange }) => {
         <option value="low">Low</option>
       </select>
 
-      <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200 flex items-center gap-2">
+      <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200 flex items-center gap-2 shadow-sm hover:shadow-md">
         <Plus className="w-5 h-5" />
         <span>New Project</span>
       </button>
@@ -388,8 +412,8 @@ const AdminProjects = () => {
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Projects Overview</h1>
-        <p className="text-gray-600 mt-1">
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Projects Overview</h1>
+        <p className="text-gray-600">
           Track and manage all projects in your organization
         </p>
       </div>
@@ -401,14 +425,14 @@ const AdminProjects = () => {
       <Filters onFilterChange={handleFilterChange} />
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {filteredProjects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>
 
       {filteredProjects.length === 0 && (
-        <div className="text-center py-12">
+        <div className="text-center py-12 bg-white rounded-xl border border-gray-200">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 mb-4">
             <AlertCircle className="w-8 h-8 text-gray-400" />
           </div>

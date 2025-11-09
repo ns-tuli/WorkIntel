@@ -102,7 +102,9 @@ const App = () => {
           <Route path="projects" element={<ClientProjects />} />
           <Route path="projects/:projectId" element={<ClientProjectDetails />} />
           <Route path="projects/:projectId/requirements" element={<ClientRequirements />} />
-          <Route path="find-providers" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Find Providers</h2><p className="text-gray-500">Provider search coming soon!</p></div></div>} />
+          
+          {/* Find Providers */}
+          <Route path="find-providers" element={<FindProviders />} />
           <Route path="proposals" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Proposals</h2><p className="text-gray-500">Proposal management coming soon!</p></div></div>} />
           <Route path="payments" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Payments</h2><p className="text-gray-500">Payment management coming soon!</p></div></div>} />
           <Route path="analytics" element={<div className="flex h-[80vh] items-center justify-center"><div className="text-center"><h2 className="mb-2 text-2xl font-bold text-gray-900">Analytics</h2><p className="text-gray-500">Analytics coming soon!</p></div></div>} />

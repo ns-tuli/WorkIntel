@@ -14,7 +14,13 @@ import ProjectList from "./pages/Projects/ProjectList";
 import ProjectDetails from "./pages/Projects/ProjectDetails";
 import Jobs from "./pages/Jobs/Jobs";
 import MessagingApp from "./pages/Messages/components/ChatSidebar";
-import AdminDashboard from "./pages/Admin/AdminDashboard";
+import AdminLayout from "./pages/Admin/AdminLayout";
+import AdminHome from "./pages/Admin/AdminHome";
+import TeamMembers from "./pages/Admin/TeamMembers";
+import AdminProjects from "./pages/Admin/AdminProjects";
+import AdminMessages from "./pages/Admin/AdminMessages";
+import AdminAnalytics from "./pages/Admin/AdminAnalytics";
+import AdminSettings from "./pages/Admin/AdminSettings";
 import ClientDashboard from "./pages/Client/ClientDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
@@ -53,15 +59,23 @@ const App = () => {
           }
         />
 
-        {/* Admin Dashboard */}
+        {/* Admin Dashboard (Admin area with nested routes) */}
         <Route
-          path="/admin/dashboard"
+          path="/admin/*"
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
-              <AdminDashboard />
+              <AdminLayout />
             </ProtectedRoute>
           }
-        />
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<AdminHome />} />
+          <Route path="team" element={<TeamMembers />} />
+          <Route path="projects" element={<AdminProjects />} />
+          <Route path="messages" element={<AdminMessages />} />
+          <Route path="analytics" element={<AdminAnalytics />} />
+          <Route path="settings" element={<AdminSettings />} />
+        </Route>
 
         {/* Client Dashboard */}
         <Route

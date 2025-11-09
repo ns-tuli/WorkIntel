@@ -250,19 +250,18 @@ const Jobs = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-900">
+        {/* Header Section */}
+        <div className="mb-8 animate-in fade-in slide-in-from-top-4 duration-700">
+          <h1 className="text-3xl font-bold text-gray-900">
             Available Projects
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-600">
             Find your next exciting project that aligns with your values
-          </p>
-          <p className="mt-2 text-sm font-medium text-gray-700">
-            Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
           </p>
         </div>
 
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Filters and View Toggle */}
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between animate-in fade-in slide-in-from-top-5 duration-700 delay-150">
           <FilterPills
             filters={SAMPLE_FILTERS}
             activeFilters={activeFilters}
@@ -271,6 +270,7 @@ const Jobs = () => {
           <ViewToggle view={view} onViewChange={setView} />
         </div>
 
+        {/* Projects Grid/List */}
         <div
           className={
             view === "grid"
@@ -278,14 +278,27 @@ const Jobs = () => {
               : "space-y-6"
           }
         >
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {filteredProjects.map((project, index) => (
+            <div
+              key={project.id}
+              className="animate-in fade-in slide-in-from-bottom-4 duration-700"
+              style={{ animationDelay: `${index * 50}ms` }}
+            >
+              <ProjectCard project={project} />
+            </div>
           ))}
         </div>
 
+        {/* Empty State */}
         {filteredProjects.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-gray-500">No projects match your selected filters.</p>
+          <div className="text-center py-20 animate-in fade-in zoom-in duration-500">
+            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gray-100">
+              <svg className="h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-gray-900">No projects found</h3>
+            <p className="mt-2 text-sm text-gray-500">Try adjusting your filters to see more results</p>
           </div>
         )}
       </div>

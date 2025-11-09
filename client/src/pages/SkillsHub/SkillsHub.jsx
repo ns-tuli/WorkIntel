@@ -286,204 +286,278 @@ const SkillsHub = () => {
       {/* Skill Verification Tab */}
       {activeTab === "verification" && (
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 delay-300">
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* Left Column - Upload & Verify */}
-            <div className="space-y-6">
+          <div className="grid gap-8 lg:grid-cols-5">
+            {/* Left Column - Upload & Verify (3 columns) */}
+            <div className="space-y-6 lg:col-span-3">
               {/* Portfolio Upload */}
-              <div className="rounded-2xl bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-md ring-1 ring-gray-900/5">
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="rounded-xl bg-primary/10 p-3 text-primary">
-                    <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900">Upload Your Portfolio</h3>
-                    <p className="text-sm text-gray-600">Let AI analyze your skills from your CV/Resume</p>
-                  </div>
-                </div>
-
-                {/* Drag & Drop Area */}
-                <div className="group relative">
-                  <div className="cursor-pointer rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 p-12 text-center transition-all duration-300 hover:border-primary hover:bg-primary/5">
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 transition-all duration-300 group-hover:bg-primary/20">
-                      <svg className="h-8 w-8 text-gray-400 transition-colors group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                      </svg>
+              <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-blue-50/30 to-indigo-50/40 p-8 shadow-lg ring-1 ring-gray-900/5 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
+                {/* Decorative Elements */}
+                <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-gradient-to-br from-primary/10 to-blue-500/10 blur-3xl transition-all duration-700 group-hover:scale-150" />
+                <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-pink-500/10 blur-2xl transition-all duration-700 group-hover:scale-125" />
+                
+                <div className="relative">
+                  <div className="mb-6 flex items-start gap-4">
+                    <div className="relative">
+                      <div className="absolute inset-0 animate-pulse rounded-2xl bg-primary/20 blur-xl" />
+                      <div className="relative rounded-2xl bg-gradient-to-br from-primary to-blue-600 p-4 text-white shadow-lg">
+                        <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                      </div>
                     </div>
-                    <p className="mb-2 text-base font-semibold text-gray-900">
-                      Drag & drop your files here
-                    </p>
-                    <p className="mb-4 text-sm text-gray-600">or</p>
-                    <button className="rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-primary/90 hover:shadow-md">
-                      Browse Files
-                    </button>
-                    <p className="mt-4 text-xs text-gray-500">
-                      Supports PDF, DOCX, PNG, and Code files
-                    </p>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-black text-gray-900">Upload Your Portfolio</h3>
+                      <p className="mt-1 text-sm text-gray-600">Let AI analyze your skills from your CV, Resume, or Portfolio</p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Supported File Types */}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 ring-1 ring-blue-200/60">
-                    📄 PDF
-                  </span>
-                  <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 ring-1 ring-blue-200/60">
-                    📝 DOCX
-                  </span>
-                  <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 ring-1 ring-blue-200/60">
-                    🖼️ PNG/JPG
-                  </span>
-                  <span className="rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 ring-1 ring-blue-200/60">
-                    💻 Code Files
-                  </span>
+                  {/* Drag & Drop Area */}
+                  <div className="group/drop relative">
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/20 to-blue-500/20 opacity-0 blur-xl transition-opacity duration-500 group-hover/drop:opacity-100" />
+                    <div className="relative cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed border-gray-300 bg-white/80 backdrop-blur-sm p-16 text-center transition-all duration-500 hover:border-primary hover:bg-gradient-to-br hover:from-primary/5 hover:to-blue-50/50 hover:scale-[1.02]">
+                      <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-200 transition-all duration-500 group-hover/drop:from-primary/20 group-hover/drop:to-blue-500/20 group-hover/drop:scale-110 group-hover/drop:rotate-12">
+                        <svg className="h-10 w-10 text-gray-400 transition-all duration-500 group-hover/drop:text-primary group-hover/drop:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                      </div>
+                      <p className="mb-3 text-lg font-bold text-gray-900">
+                        Drag & drop your files here
+                      </p>
+                      <p className="mb-6 text-sm font-medium text-gray-500">or click to browse</p>
+                      <button className="group/btn relative overflow-hidden rounded-xl bg-gradient-to-r from-primary to-blue-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105">
+                        <span className="relative z-10">Browse Files</span>
+                        <div className="absolute inset-0 -z-0 bg-gradient-to-r from-blue-600 to-primary opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
+                      </button>
+                      <p className="mt-6 text-xs font-medium text-gray-500">
+                        Maximum file size: 10MB
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Supported File Types */}
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {[
+                      { icon: "📄", label: "PDF", color: "from-red-50 to-red-100/50 text-red-700 ring-red-200/60" },
+                      { icon: "📝", label: "DOCX", color: "from-blue-50 to-blue-100/50 text-blue-700 ring-blue-200/60" },
+                      { icon: "🖼️", label: "Images", color: "from-purple-50 to-purple-100/50 text-purple-700 ring-purple-200/60" },
+                      { icon: "💻", label: "Code", color: "from-emerald-50 to-emerald-100/50 text-emerald-700 ring-emerald-200/60" },
+                    ].map((type) => (
+                      <span key={type.label} className={`flex items-center gap-2 rounded-xl bg-gradient-to-r ${type.color} px-4 py-2 text-xs font-bold shadow-sm ring-1 transition-all duration-300 hover:scale-105 hover:shadow-md`}>
+                        <span className="text-base">{type.icon}</span>
+                        {type.label}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               {/* GitHub Repository Link */}
-              <div className="rounded-2xl bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-md ring-1 ring-gray-900/5">
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="rounded-xl bg-gray-900 p-3 text-white">
-                    <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                      <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-gray-900">Connect GitHub Repository</h3>
-                    <p className="text-sm text-gray-600">Analyze your code quality and patterns</p>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="relative">
-                    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-                      <svg className="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
-                        <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-                      </svg>
-                    </div>
-                    <input
-                      type="text"
-                      value={githubUrl}
-                      onChange={(e) => setGithubUrl(e.target.value)}
-                      placeholder="https://github.com/your-profile"
-                      className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-12 pr-4 text-sm text-gray-900 placeholder-gray-500 shadow-sm transition-all duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                    />
-                  </div>
-                  <button 
-                    className="w-full rounded-lg bg-gradient-to-r from-primary to-blue-600 px-6 py-3 text-sm font-bold text-white shadow-md transition-all duration-200 hover:shadow-lg disabled:opacity-50"
-                    disabled={isAnalyzing}
-                  >
-                    {isAnalyzing ? (
-                      <span className="flex items-center justify-center gap-2">
-                        <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-8 shadow-lg transition-all duration-500 hover:shadow-2xl hover:-translate-y-1">
+                {/* Decorative Elements */}
+                <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-white/5 blur-3xl transition-all duration-700 group-hover:scale-150" />
+                
+                <div className="relative">
+                  <div className="mb-6 flex items-start gap-4">
+                    <div className="relative">
+                      <div className="absolute inset-0 animate-pulse rounded-2xl bg-white/20 blur-xl" />
+                      <div className="relative rounded-2xl bg-white p-4 shadow-lg">
+                        <svg className="h-7 w-7 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
+                          <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
                         </svg>
-                        Analyzing...
-                      </span>
-                    ) : (
-                      "Start AI Analysis"
-                    )}
-                  </button>
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-black text-white">Connect GitHub Repository</h3>
+                      <p className="mt-1 text-sm text-gray-300">Deep dive into your code quality, patterns, and contributions</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="group/input relative">
+                      <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5">
+                        <svg className="h-5 w-5 text-gray-400 transition-colors group-focus-within/input:text-white" fill="currentColor" viewBox="0 0 24 24">
+                          <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <input
+                        type="text"
+                        value={githubUrl}
+                        onChange={(e) => setGithubUrl(e.target.value)}
+                        placeholder="https://github.com/your-username"
+                        className="w-full rounded-xl border-2 border-white/10 bg-white/5 py-4 pl-14 pr-5 text-sm font-medium text-white placeholder-gray-400 backdrop-blur-sm transition-all duration-300 focus:border-white/30 focus:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/10"
+                      />
+                    </div>
+                    <button 
+                      className="group/btn relative w-full overflow-hidden rounded-xl bg-white px-8 py-4 text-sm font-black text-gray-900 shadow-xl transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] disabled:opacity-50"
+                      disabled={isAnalyzing}
+                    >
+                      {isAnalyzing ? (
+                        <span className="flex items-center justify-center gap-3">
+                          <svg className="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                          </svg>
+                          <span>Analyzing Your Code...</span>
+                        </span>
+                      ) : (
+                        <span className="flex items-center justify-center gap-2">
+                          <svg className="h-5 w-5 transition-transform group-hover/btn:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                          </svg>
+                          Start AI Analysis
+                        </span>
+                      )}
+                      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/20 to-blue-500/20 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
+                    </button>
+                  </div>
+
+                  {/* GitHub Stats Preview */}
+                  <div className="mt-6 grid grid-cols-3 gap-3">
+                    {[
+                      { label: "Repos", value: "23", icon: "📁" },
+                      { label: "Commits", value: "1.8k", icon: "💾" },
+                      { label: "Stars", value: "156", icon: "⭐" },
+                    ].map((stat) => (
+                      <div key={stat.label} className="rounded-xl bg-white/5 p-3 text-center backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:scale-105">
+                        <div className="mb-1 text-lg">{stat.icon}</div>
+                        <div className="text-xl font-black text-white">{stat.value}</div>
+                        <div className="text-xs font-medium text-gray-400">{stat.label}</div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - AI Profile */}
-            <div className="rounded-2xl bg-gradient-to-br from-white to-gray-50/50 p-6 shadow-md ring-1 ring-gray-900/5">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 p-3 text-white shadow-lg">
-                  <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900">Your AI-Powered Skill Profile</h3>
-                  <p className="text-sm text-gray-600">Automatically generated from your portfolio</p>
-                </div>
-              </div>
-
-              {/* Verified Skills */}
-              <div className="mb-6">
-                <h4 className="mb-3 text-sm font-bold text-gray-900">Verified Skills</h4>
-                <div className="space-y-2">
-                  {["React.js", "Node.js", "Python", "Figma", "Tailwind CSS"].map((skill) => (
-                    <div key={skill} className="flex items-center gap-2 rounded-lg bg-white p-3 shadow-sm ring-1 ring-gray-200/60">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100">
-                        <svg className="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                        </svg>
-                      </div>
-                      <span className="font-semibold text-gray-900">{skill}</span>
+            {/* Right Column - AI Profile (2 columns) */}
+            <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-50 via-pink-50/30 to-white p-8 shadow-lg ring-1 ring-gray-900/5 transition-all duration-500 hover:shadow-2xl lg:col-span-2">
+              {/* Decorative Elements */}
+              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-purple-500/10 to-pink-500/10 blur-3xl transition-all duration-700 group-hover:scale-150" />
+              
+              <div className="relative">
+                <div className="mb-8 flex items-start gap-4">
+                  <div className="relative">
+                    <div className="absolute inset-0 animate-pulse rounded-2xl bg-purple-500/20 blur-xl" />
+                    <div className="relative rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 p-4 text-white shadow-lg">
+                      <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                      </svg>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Identified Skill Gaps */}
-              <div className="mb-6">
-                <h4 className="mb-3 text-sm font-bold text-gray-900">Identified Skill Gaps</h4>
-                <div className="space-y-3">
-                  {[
-                    { name: "TypeScript", priority: 75, color: "blue" },
-                    { name: "Docker", priority: 45, color: "amber" },
-                    { name: "Kubernetes", priority: 30, color: "red" },
-                  ].map((gap) => (
-                    <div key={gap.name} className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-gray-900">{gap.name}</span>
-                        <span className="text-sm font-bold text-gray-900">{gap.priority}%</span>
-                      </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-gray-200">
-                        <div
-                          className={`h-full rounded-full transition-all duration-1000 ${
-                            gap.color === "blue"
-                              ? "bg-blue-500"
-                              : gap.color === "amber"
-                              ? "bg-amber-500"
-                              : "bg-red-500"
-                          }`}
-                          style={{ width: `${gap.priority}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* AI Summary */}
-              <div className="rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 p-4 ring-1 ring-blue-200/50">
-                <div className="mb-2 flex items-center gap-2">
-                  <svg className="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <h4 className="text-sm font-bold text-gray-900">AI Summary</h4>
-                </div>
-                <p className="text-sm leading-relaxed text-gray-700">
-                  Your profile shows strong expertise in front-end development. To expand career flexibility, 
-                  focusing on containerization (like Docker) and backend skills (like Node.js APIs) could set 
-                  you up for full-stack roles.
-                </p>
-              </div>
-
-              {/* Recommended Actions */}
-              <div className="mt-6 space-y-3">
-                <h4 className="text-sm font-bold text-gray-900">Recommended For You</h4>
-                <button className="flex w-full items-center gap-3 rounded-xl bg-gradient-to-r from-emerald-50 to-emerald-100/50 p-4 text-left shadow-sm ring-1 ring-emerald-200/60 transition-all duration-200 hover:shadow-md">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white">
-                    <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
                   </div>
                   <div className="flex-1">
-                    <p className="font-bold text-gray-900">Docker & Kubernetes: Complete Guide</p>
-                    <p className="text-xs text-gray-600">Close your biggest skill gap</p>
+                    <h3 className="text-xl font-black text-gray-900">AI-Powered Skill Profile</h3>
+                    <p className="mt-1 text-sm text-gray-600">Generated from your portfolio analysis</p>
                   </div>
-                  <svg className="h-5 w-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
+                  <div className="rounded-xl bg-white/60 px-3 py-1.5 backdrop-blur-sm">
+                    <span className="text-xs font-bold text-purple-600">Live</span>
+                  </div>
+                </div>
+
+                {/* Verified Skills */}
+                <div className="mb-8">
+                  <div className="mb-4 flex items-center gap-2">
+                    <div className="h-1 w-1 rounded-full bg-emerald-500" />
+                    <h4 className="text-sm font-black text-gray-900">Verified Skills</h4>
+                    <div className="ml-auto rounded-lg bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700">
+                      5 Found
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {["React.js", "Node.js", "Python", "Figma", "Tailwind CSS"].map((skill, idx) => (
+                      <div 
+                        key={skill} 
+                        className="group/skill relative overflow-hidden rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-200/60 transition-all duration-300 hover:shadow-md hover:scale-[1.02]"
+                        style={{ animationDelay: `${idx * 50}ms` }}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200 transition-all duration-300 group-hover/skill:scale-110 group-hover/skill:from-emerald-500 group-hover/skill:to-emerald-600">
+                            <svg className="h-5 w-5 text-emerald-600 transition-colors group-hover/skill:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                            </svg>
+                          </div>
+                          <span className="font-bold text-gray-900">{skill}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Identified Skill Gaps */}
+                <div className="mb-8">
+                  <div className="mb-4 flex items-center gap-2">
+                    <div className="h-1 w-1 rounded-full bg-orange-500" />
+                    <h4 className="text-sm font-black text-gray-900">Identified Skill Gaps</h4>
+                    <div className="ml-auto rounded-lg bg-orange-50 px-2 py-1 text-xs font-bold text-orange-700">
+                      Priority
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    {[
+                      { name: "TypeScript", priority: 75, color: "from-blue-500 to-blue-400" },
+                      { name: "Docker", priority: 45, color: "from-amber-500 to-amber-400" },
+                      { name: "Kubernetes", priority: 30, color: "from-red-500 to-red-400" },
+                    ].map((gap) => (
+                      <div key={gap.name} className="group/gap">
+                        <div className="mb-2 flex items-center justify-between">
+                          <span className="text-sm font-bold text-gray-900">{gap.name}</span>
+                          <span className="rounded-lg bg-white/60 px-2 py-1 text-xs font-black text-gray-700 backdrop-blur-sm">
+                            {gap.priority}%
+                          </span>
+                        </div>
+                        <div className="relative h-3 overflow-hidden rounded-full bg-white/60 shadow-inner backdrop-blur-sm">
+                          <div
+                            className={`h-full rounded-full bg-gradient-to-r ${gap.color} shadow-sm transition-all duration-1000 ease-out`}
+                            style={{ width: `${gap.priority}%` }}
+                          >
+                            <div className="h-full w-full animate-shimmer bg-gradient-to-r from-transparent via-white/30 to-transparent bg-[length:200%_100%]" />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* AI Summary */}
+                <div className="mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/50 p-6 shadow-sm ring-1 ring-blue-200/60 transition-all duration-300 hover:shadow-md">
+                  <div className="mb-3 flex items-center gap-2">
+                    <div className="rounded-lg bg-blue-500 p-1.5 text-white">
+                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                    </div>
+                    <h4 className="text-sm font-black text-blue-900">AI-Generated Summary</h4>
+                  </div>
+                  <p className="text-sm leading-relaxed text-blue-800">
+                    Your profile shows strong expertise in front-end development. To expand career flexibility, 
+                    focusing on containerization (like Docker) and backend skills (like Node.js APIs) could set 
+                    you up for full-stack roles.
+                  </p>
+                </div>
+
+                {/* Recommended Actions */}
+                <div>
+                  <div className="mb-4 flex items-center gap-2">
+                    <div className="h-1 w-1 rounded-full bg-primary" />
+                    <h4 className="text-sm font-black text-gray-900">Recommended For You</h4>
+                  </div>
+                  <button className="group/action relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-50 to-emerald-100/50 p-5 text-left shadow-md ring-1 ring-emerald-200/60 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-lg transition-all duration-300 group-hover/action:scale-110 group-hover/action:rotate-3">
+                        <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                      </div>
+                      <div className="flex-1">
+                        <p className="mb-1 text-base font-black text-gray-900">Docker & Kubernetes: Complete Guide</p>
+                        <p className="text-xs font-medium text-gray-600">Close your biggest skill gap • 4 weeks</p>
+                      </div>
+                      <svg className="h-6 w-6 flex-shrink-0 text-emerald-600 transition-all duration-300 group-hover/action:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-r from-emerald-100 to-emerald-200/50 opacity-0 transition-opacity duration-300 group-hover/action:opacity-100" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
